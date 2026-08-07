@@ -45,17 +45,7 @@
         <input type="text" id="master-merchant-id" value="43086" readonly style="opacity: 0.7; background-color: rgba(9, 13, 22, 0.4); cursor: not-allowed;">
       </div>
 
-      <!-- API Key input -->
-      <div class="form-group">
-        <label for="api-key">API Key (คงที่)</label>
-        <input type="text" id="api-key" value="hSn6pY5J" readonly style="opacity: 0.7; background-color: rgba(9, 13, 22, 0.4); cursor: not-allowed;">
-      </div>
 
-      <!-- Secret Key input -->
-      <div class="form-group">
-        <label for="secret-key">Secret Key (คงที่)</label>
-        <input type="text" id="secret-key" value="3PNEQHAJPLH0zsc0" readonly style="opacity: 0.7; background-color: rgba(9, 13, 22, 0.4); cursor: not-allowed;">
-      </div>
 
       <div style="margin-top: 2rem;">
         <button id="btn-clear" class="btn btn-secondary" style="width: 100%; justify-content: center; font-weight: 600;">
@@ -149,8 +139,8 @@
     // Elements
     const merchantIdsInput = document.getElementById('merchant-ids');
     const masterMerchantIdInput = document.getElementById('master-merchant-id');
-    const apiKeyInput = document.getElementById('api-key');
-    const secretKeyInput = document.getElementById('secret-key');
+    const apiKey = 'hSn6pY5J';
+    const secretKey = '3PNEQHAJPLH0zsc0';
     const merchantCount = document.getElementById('merchant-count');
     
     const sql1Preview = document.getElementById('sql-1-preview');
@@ -239,8 +229,7 @@
       // Display count
       merchantCount.innerText = `${uniqueUids.length} รายการ`;
 
-      const apiKey = apiKeyInput.value.trim();
-      const secretKey = secretKeyInput.value.trim();
+
       const masterMerchantId = masterMerchantIdInput.value.trim();
 
       // SQL uses only last 5 digits of the unique UIDs
@@ -299,8 +288,7 @@
     // Clear Button
     document.getElementById('btn-clear').addEventListener('click', () => {
       merchantIdsInput.value = '';
-      apiKeyInput.value = 'hSn6pY5J';
-      secretKeyInput.value = '3PNEQHAJPLH0zsc0';
+
       masterMerchantIdInput.value = '43086';
       generateSQL();
       showToast('ล้างข้อมูลเรียบร้อยแล้ว');
